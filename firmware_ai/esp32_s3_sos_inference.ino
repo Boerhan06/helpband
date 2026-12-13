@@ -47,6 +47,7 @@ constexpr int PIN_I2C_SDA       = 8;
 constexpr int PIN_I2C_SCL       = 9;
 constexpr int PIN_LED_SOS       = 2;
 constexpr int PIN_BUZZER        = 3;
+constexpr int PIN_VIBRATION     = 4;  // Motor getar fisik gelang (HIGH=nyala, LOW=mati)
 // Set ke nomor GPIO ADC (mis. 4) jika memakai PulseSensor analog; biarkan -1 jika pakai MAX30102 I2C
 constexpr int PIN_PULSE_ANALOG  = -1;
 // Set ke nomor GPIO ADC pembagi tegangan baterai LiPo 1S (100k/100k); biarkan -1 jika belum dipasang
@@ -102,6 +103,12 @@ uint64_t getEpochMs() {
 void triggerLocalAlert() {
   digitalWrite(PIN_LED_SOS, HIGH);
   tone(PIN_BUZZER, 2500, 800);
+  for (int i = 0; i < 2; ++i) {
+    digitalWrite(PIN_VIBRATION, HIGH);
+    delay(200);
+    digitalWrite(PIN_VIBRATION, LOW);
+    delay(120);
+  }
 }
 
 bool ota_initialized = false;
@@ -114,6 +121,7 @@ void setupOTA() {
   }
   ArduinoOTA.onStart([]() {
     digitalWrite(PIN_LED_SOS, LOW);
+    digitalWrite(PIN_VIBRATION, LOW);
     noTone(PIN_BUZZER);
     Serial.println("[OTA] Memulai pembaruan firmware...");
   });
@@ -235,14 +243,16 @@ void copyOrderedWindow() {
 }
 
 void setup() {
+  pinMode(PIN_VIBRATION, OUTPUT);
+  digitalWrite(PIN_VIBRATION, LOW);
+  pinMode(PIN_LED_SOS, OUTPUT);
+  digitalWrite(PIN_LED_SOS, LOW);
+  pinMode(PIN_BUZZER, OUTPUT);
+
   setCpuFrequencyMhz(CPU_FREQ_MHZ);  // Turunkan CPU ke 80 MHz untuk hemat baterai & redam panas LDO
   Serial.begin(115200);
   delay(800);
   Serial.printf("[SYS] ESP32-S3 CPU=%lu MHz | Model=%s\n", (unsigned long)getCpuFrequencyMhz(), SOS_MODEL_VERSION);
-
-  pinMode(PIN_LED_SOS, OUTPUT);
-  pinMode(PIN_BUZZER, OUTPUT);
-  digitalWrite(PIN_LED_SOS, LOW);
 
   if (PIN_BATTERY_ADC >= 0) {
     analogReadResolution(12);
@@ -332,6 +342,7 @@ void loop() {
     } else {
       if (!is_sos) {
         digitalWrite(PIN_LED_SOS, LOW);
+        digitalWrite(PIN_VIBRATION, LOW);
       }
       // Telemetri rutin tiap 5 detik agar status perangkat tetap ONLINE di Firebase
       if (now_ms - last_telemetry_ms >= TELEMETRY_INTERVAL_MS) {
