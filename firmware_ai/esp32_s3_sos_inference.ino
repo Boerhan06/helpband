@@ -19,6 +19,7 @@
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
+#include <ArduinoOTA.h>
 #include <time.h>
 
 #include "gy87_driver.h"
@@ -26,12 +27,20 @@
 #include "sos_features.h"
 #include "sos_model.h"
 
-// ==================== KONFIGURASI WI-FI & FIREBASE ====================
-constexpr const char* WIFI_SSID   = "ISI_NAMA_WIFI_KAMU";
-constexpr const char* WIFI_PASS   = "ISI_PASSWORD_WIFI_KAMU";
-constexpr const char* RTDB_BASE   = "https://smart-sos-wistband-default-rtdb.asia-southeast1.firebasedatabase.app";
-constexpr const char* DEVICE_ID   = "wristband-01";
-constexpr const char* OWNER_NAME  = "Pengguna Gelang 1";
+// ==================== KONFIGURASI WI-FI, OTA, & FIREBASE ====================
+constexpr const char* WIFI_SSID    = "ISI_NAMA_WIFI_KAMU";       // Wajib Wi-Fi 2.4 GHz
+constexpr const char* WIFI_PASS    = "ISI_PASSWORD_WIFI_KAMU";
+constexpr const char* OTA_HOSTNAME = "helpband-wristband-01";
+constexpr const char* OTA_PASS     = "helpband-ota";             // Kosongkan "" jika tanpa password
+constexpr const char* RTDB_BASE    = "https://smart-sos-wistband-default-rtdb.asia-southeast1.firebasedatabase.app";
+constexpr const char* DEVICE_ID    = "wristband-01";
+constexpr const char* OWNER_NAME   = "Pengguna Gelang 1";
+
+// ==================== KONFIGURASI HEMAT DAYA & STABILITAS WI-FI ====================
+// 80 MHz jauh lebih hemat daya & mencegah LDO 3.3V overheat, tetap sangat cepat untuk TinyML
+constexpr uint32_t CPU_FREQ_MHZ          = 80;
+// Turunkan TX Power agar LDO & RF ESP32-S3 SuperMini tidak drop/overheat (naikkan ke 11dBm/15dBm jika jauh)
+constexpr wifi_power_t WIFI_TX_POWER     = WIFI_POWER_8_5dBm;
 
 // ==================== KONFIGURASI PIN ESP32-S3 SUPERMINI ====================
 constexpr int PIN_I2C_SDA       = 8;
@@ -47,7 +56,7 @@ constexpr float BAT_DIVIDER_RATIO = 2.0f;  // Rasio pembagi resistor 100k : 100k
 // ==================== PARAMETER TIMING ====================
 constexpr uint32_t SAMPLE_INTERVAL_US    = 20000;  // 50 Hz
 constexpr uint32_t SOS_COOLDOWN_MS       = 10000;  // 10 detik anti-spam SOS
-constexpr uint32_t TELEMETRY_INTERVAL_MS = 5000;   // Update status ONLINE tiap 5 detik
+constexpr uint32_t TELEMETRY_INTERVAL_MS = 15000;  // Update status ONLINE tiap 15 detik (hemat daya TLS/RF)
 constexpr uint32_t WIFI_RETRY_MS         = 15000;  // Coba reconnect Wi-Fi tiap 15 detik jika putus
 
 GY87Driver gy87;
@@ -95,10 +104,42 @@ void triggerLocalAlert() {
   tone(PIN_BUZZER, 2500, 800);
 }
 
+bool ota_initialized = false;
+
+void setupOTA() {
+  if (ota_initialized || WiFi.status() != WL_CONNECTED) return;
+  ArduinoOTA.setHostname(OTA_HOSTNAME);
+  if (strlen(OTA_PASS) > 0) {
+    ArduinoOTA.setPassword(OTA_PASS);
+  }
+  ArduinoOTA.onStart([]() {
+    digitalWrite(PIN_LED_SOS, LOW);
+    noTone(PIN_BUZZER);
+    Serial.println("[OTA] Memulai pembaruan firmware...");
+  });
+  ArduinoOTA.onEnd([]() {
+    Serial.println("\n[OTA] Selesai! Restart ESP32-S3...");
+  });
+  ArduinoOTA.onProgress([](unsigned int progress, unsigned int total) {
+    if (total > 0) {
+      Serial.printf("[OTA] Progres: %u%%\r", (progress * 100) / total);
+    }
+  });
+  ArduinoOTA.onError([](ota_error_t error) {
+    Serial.printf("\n[OTA] Error[%u]\n", error);
+  });
+  ArduinoOTA.begin();
+  ota_initialized = true;
+  Serial.printf("[OTA] Siap! Hostname=%s.local | IP=%s\n", OTA_HOSTNAME, WiFi.localIP().toString().c_str());
+}
+
 void connectWiFiAndSyncNTP() {
-  WiFi.mode(WIFI_STA);
-  WiFi.setAutoReconnect(true);
+  WiFi.mode(WIFI_STA);           // Kunci ke mode Station (matikan AP bawaan)
+  WiFi.setSleep(false);          // Matikan modem sleep agar radio tidak tidur & putus
+  WiFi.setAutoReconnect(true);   // Otomatis sambung ulang jika terputus
   WiFi.begin(WIFI_SSID, WIFI_PASS);
+  WiFi.setTxPower(WIFI_TX_POWER);  // Turunkan TX Power agar LDO 3.3V & RF tidak overheat
+
   Serial.print("[WIFI] Menghubungkan");
   uint32_t start = millis();
   while (WiFi.status() != WL_CONNECTED && (millis() - start) < 10000) {
@@ -106,10 +147,11 @@ void connectWiFiAndSyncNTP() {
     Serial.print(".");
   }
   if (WiFi.status() == WL_CONNECTED) {
-    Serial.printf("\n[WIFI] Terhubung! IP=%s\n", WiFi.localIP().toString().c_str());
+    Serial.printf("\n[WIFI] Terhubung! IP=%s | RSSI=%d dBm\n", WiFi.localIP().toString().c_str(), WiFi.RSSI());
     // Sinkronisasi NTP (WIB UTC+7) agar timestamp_ms di Firebase akurat
     configTime(7 * 3600, 0, "pool.ntp.org", "time.google.com");
     Serial.println("[NTP] Sinkronisasi waktu dimulai...");
+    setupOTA();
   } else {
     Serial.println("\n[WIFI] Offline (TinyML tetap berjalan lokal 100% di ESP32-S3).");
   }
@@ -193,8 +235,10 @@ void copyOrderedWindow() {
 }
 
 void setup() {
+  setCpuFrequencyMhz(CPU_FREQ_MHZ);  // Turunkan CPU ke 80 MHz untuk hemat baterai & redam panas LDO
   Serial.begin(115200);
   delay(800);
+  Serial.printf("[SYS] ESP32-S3 CPU=%lu MHz | Model=%s\n", (unsigned long)getCpuFrequencyMhz(), SOS_MODEL_VERSION);
 
   pinMode(PIN_LED_SOS, OUTPUT);
   pinMode(PIN_BUZZER, OUTPUT);
@@ -222,11 +266,25 @@ void setup() {
 }
 
 void loop() {
+  // Layani OTA jika Wi-Fi aktif
+  if (WiFi.status() == WL_CONNECTED) {
+    if (!ota_initialized) {
+      setupOTA();
+    }
+    ArduinoOTA.handle();
+  }
+
   uint32_t now_us = micros();
   if ((uint32_t)(now_us - last_sample_us) < SAMPLE_INTERVAL_US) {
+    delay(1);  // Beri napas ke Core 0 (stack Wi-Fi & OTA) + hemat daya CPU
     return;
   }
-  last_sample_us += SAMPLE_INTERVAL_US;
+  // Hindari catch-up burst jika pengiriman HTTP/OTA sempat memakan > 20 ms
+  if ((uint32_t)(now_us - last_sample_us) > (SAMPLE_INTERVAL_US * 3)) {
+    last_sample_us = now_us;
+  } else {
+    last_sample_us += SAMPLE_INTERVAL_US;
+  }
   uint32_t now_ms = millis();
 
   // Reconnect Wi-Fi non-blocking bila sempat terputus
