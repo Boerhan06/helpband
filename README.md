@@ -47,9 +47,11 @@ Model **Random Forest** diekspor menjadi file header C++ murni (*zero-dependency
 | **Ukuran TinyML C++ (`sos_model.h`)** | **`21.62 KB`** | 10 pohon, 330 node total, murni C++ tanpa library ML tambahan |
 | **Parity Python vs C++ (`g++`)** | **`100.00%` (80/80)** | Selisih probabilitas maksimum `0.0000001` |
 
-> **Peta Dokumentasi Lengkap:**
+> **Peta Dokumentasi Lengkap ([`docs/`](docs/README.md)):**
+> - **Laporan Utama:** [`docs/Laporan_HelpBand_Kelompok2.docx`](docs/Laporan_HelpBand_Kelompok2.docx) (Laporan UAS lengkap versi terbaru)
 > - **Panduan Praktis (`docs/panduan/`):** [Instalasi](docs/panduan/instalisasi.md) · [Ambil Data Studio](docs/panduan/PANDUAN_SOS_DATA_STUDIO_WIFI.md) · [Cleaning Polars](docs/panduan/cleaning.md) · [Penjelasan 5 Model](docs/panduan/penjelasan_model.md) · [Upload ke ESP32-S3](docs/panduan/upload-tiny.md) · [Presentasi & 22 Q&A Dosen](docs/panduan/PANDUAN_PRESENTASI_DAN_QNA_DOSEN.md)
 > - **Laporan Eksperimen (`docs/eksperimen/`):** [Iterasi 1 (Baseline + 15 Grafik)](docs/eksperimen/iterasi-1.md) · [Iterasi 2 (Optimasi Tanpa Data Baru)](docs/eksperimen/iterasi-2.md) · [Persiapan Iterasi 3](docs/eksperimen/iterasi-3.md)
+> - **Referensi & Literatur (`docs/referensi/`):** [Master Literatur](docs/referensi/MASTER_LITERATUR_PROJECT_IOT_GELANG_SOS.md) · `semua_pdf/` · `klaster/`
 
 ---
 
@@ -257,16 +259,16 @@ Jalankan `npm run firebase:test` untuk langsung mengirim hasil inferensi TinyML 
 
 ## Referensi Ilmiah Utama
 
-Proyek ini berlandaskan **37 referensi ilmiah tervalidasi**, terdiri dari **33 referensi inti** yang dipetakan dalam 7 klaster di [`docs/MASTER_LITERATUR_PROJECT_IOT_GELANG_SOS.md`](docs/MASTER_LITERATUR_PROJECT_IOT_GELANG_SOS.md) ditambah **4 studi empiris TinyML/ESP32/MPU6050 terbaru (2025–2026)** hasil penyaringan folder `docs/all refrensi/` *(20 PDF lain di folder tersebut yang bertema NLP/LLM/RAG dan industri non-wearable sengaja dikecualikan agar ruang lingkup riset tetap fokus)*:
+Proyek ini berlandaskan **37 referensi ilmiah tervalidasi**, terdiri dari **33 referensi inti** yang dipetakan dalam 7 klaster di [`docs/referensi/MASTER_LITERATUR_PROJECT_IOT_GELANG_SOS.md`](docs/referensi/MASTER_LITERATUR_PROJECT_IOT_GELANG_SOS.md) ditambah **4 studi empiris TinyML/ESP32/MPU6050 terbaru (2025–2026)** hasil penyaringan folder `docs/referensi/semua_pdf/` *(20 PDF lain di folder tersebut yang bertema NLP/LLM/RAG dan industri non-wearable sengaja dikecualikan agar ruang lingkup riset tetap fokus)*:
 
-### A. 4 Referensi Baru Tervalidasi dari `docs/all refrensi/` (2025–2026)
+### A. 4 Referensi Baru Tervalidasi dari `docs/referensi/semua_pdf/` (2025–2026)
 
 | No | Penulis & Tahun | Judul & Publikasi | Kontribusi Langsung untuk Proyek |
 | :-: | :--- | :--- | :--- |
-| 1 | **Gupta & Shivhare (2025)** | [*Embedded TinyML for Predictive Maintenance: Vibration Analysis on ESP32*](docs/all%20refrensi/01_Gupta_2025_TinyML_ESP32_Vibration_Analysis.pdf) — *IJCMA*, Vol. 2(2), pp. 1–17 | Benchmark empiris pada ESP32: 1D-CNN butuh **172 KB Flash / 52 KB RAM / 13 ms** dan CNN-LSTM butuh **268 KB Flash / 84 KB RAM / 26 ms** — memvalidasi keunggulan ekstrem Random Forest kita (**3.08 KB**, ~55–87× lebih ringan). |
-| 2 | **Gao et al. (2025)** | [*An edge-deployable TinyML approach enhanced by transfer learning*](docs/all%20refrensi/02_Gao_2025_ESP32S3_TinyML_TransferLearning_Bearing.pdf) — *Science China Technological Sciences*, 68(12) | Benchmark langsung di **ESP32-S3**: Res-CNN-LSTM INT8 memakan **73 KB Flash, 74.2 KB RAM, 44.9 ms, 119 mA** (88.28% acc). Memvalidasi ESP32-S3 sebagai MCU TinyML sekaligus membuktikan model pohon jauh lebih hemat daya untuk gelang. |
-| 3 | **Mohan et al. (2026)** | [*AI-Based Fault Detection Using FFT-Based Vibration Analysis and Edge AI*](docs/all%20refrensi/05_Mohan_2026_EdgeAI_FFT_Multisensor_EV_Motors.pdf) — *ICIPAI 2026 (AISR 211)* | Menggunakan kombinasi hardware **identik: MPU6050 + ESP32-S3** dengan fitur magnitudo vektor `sqrt(ax²+ay²+az²)` & RMS untuk inferensi Edge AI mandiri tanpa cloud (MLP 20–30 KB). |
-| 4 | **Okoro et al. (2026)** | [*TinyML-Optimised Multimodal LSTM for Unsupervised Anomaly Detection in Smart Home IoT*](docs/all%20refrensi/TinyML-Optimised%20Multimodal%20Lstm%20for%20Unsupervised%20Anomaly%20Detection%20in%20Smart%20Home%20IoT%20Systems.pdf) — *FUDMA Journal of Sciences*, 10(20), pp. 145–156 | Menunjukkan risiko LSTM unsupervised pada IoT: model 196 KB terlalu berat untuk MCU (butuh Raspberry Pi 4) dan menghasilkan **Precision hanya 8.79% (3.994 false positives)** — menguatkan keputusan kita memakai **supervised Random Forest + optimasi threshold PR-Curve**. |
+| 1 | **Gupta & Shivhare (2025)** | [*Embedded TinyML for Predictive Maintenance: Vibration Analysis on ESP32*](docs/referensi/semua_pdf/01_Gupta_2025_TinyML_ESP32_Vibration_Analysis.pdf) — *IJCMA*, Vol. 2(2), pp. 1–17 | Benchmark empiris pada ESP32: 1D-CNN butuh **172 KB Flash / 52 KB RAM / 13 ms** dan CNN-LSTM butuh **268 KB Flash / 84 KB RAM / 26 ms** — memvalidasi keunggulan ekstrem Random Forest kita (**21.62 KB**, ~8–12× lebih ringan). |
+| 2 | **Gao et al. (2025)** | [*An edge-deployable TinyML approach enhanced by transfer learning*](docs/referensi/semua_pdf/02_Gao_2025_ESP32S3_TinyML_TransferLearning_Bearing.pdf) — *Science China Technological Sciences*, 68(12) | Benchmark langsung di **ESP32-S3**: Res-CNN-LSTM INT8 memakan **73 KB Flash, 74.2 KB RAM, 44.9 ms, 119 mA** (88.28% acc). Memvalidasi ESP32-S3 sebagai MCU TinyML sekaligus membuktikan model pohon jauh lebih hemat daya untuk gelang. |
+| 3 | **Mohan et al. (2026)** | [*AI-Based Fault Detection Using FFT-Based Vibration Analysis and Edge AI*](docs/referensi/semua_pdf/05_Mohan_2026_EdgeAI_FFT_Multisensor_EV_Motors.pdf) — *ICIPAI 2026 (AISR 211)* | Menggunakan kombinasi hardware **identik: MPU6050 + ESP32-S3** dengan fitur magnitudo vektor `sqrt(ax²+ay²+az²)` & RMS untuk inferensi Edge AI mandiri tanpa cloud (MLP 20–30 KB). |
+| 4 | **Okoro et al. (2026)** | [*TinyML-Optimised Multimodal LSTM for Unsupervised Anomaly Detection in Smart Home IoT*](docs/referensi/semua_pdf/TinyML-Optimised%20Multimodal%20Lstm%20for%20Unsupervised%20Anomaly%20Detection%20in%20Smart%20Home%20IoT%20Systems.pdf) — *FUDMA Journal of Sciences*, 10(20), pp. 145–156 | Menunjukkan risiko LSTM unsupervised pada IoT: model 196 KB terlalu berat untuk MCU (butuh Raspberry Pi 4) dan menghasilkan **Precision hanya 8.79% (3.994 false positives)** — menguatkan keputusan kita memakai **supervised Random Forest + optimasi threshold PR-Curve**. |
 
 ### B. Rangkuman 7 Klaster Referensi Inti (`MASTER_LITERATUR_PROJECT_IOT_GELANG_SOS.md`)
 
@@ -286,11 +288,12 @@ iot-last/
 ├── assets/
 │   └── logo.png                                    # Logo utama bersudut melengkung
 ├── docs/
-│   ├── MASTER_LITERATUR_PROJECT_IOT_GELANG_SOS.md  # Master 7 klaster literatur (33 referensi inti)
-│   ├── all refrensi/                               # Koleksi PDF referensi (termasuk 4 studi baru 2025–2026)
-│   ├── ai/                                         # 6 dokumen deliverable & sintesis literatur Divisi AI
+│   ├── Laporan_HelpBand_Kelompok2.docx             # Laporan UAS terbaru (pinout, Touch, Smart Alarm, OTA, Web)
+│   ├── README.md                                   # Indeks dokumentasi proyek
+│   ├── ai/                                         # 6 dokumen desain & arsitektur AI
 │   ├── panduan/                                    # Panduan instalasi, studio data, cleaning, model, upload ESP32, & Q&A
-│   └── eksperimen/                                 # Laporan iterasi-1.md, iterasi-2.md, & iterasi-3.md
+│   ├── eksperimen/                                 # Laporan iterasi-1.md, iterasi-2.md, & iterasi-3.md
+│   └── referensi/                                  # Semua literatur (MASTER_LITERATUR, semua_pdf/, klaster/, metadata)
 ├── notebooks/
 │   └── 01_sos_tinyml_experiment.ipynb              # Notebook eksperimen interaktif (9 grafik inline)
 ├── scripts/

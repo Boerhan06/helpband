@@ -1,0 +1,45 @@
+<mxfile>
+  <diagram id="I8Lvj0lj8bY-osg2OXQP" name="Page-1">
+    <mxGraphModel dx="1000" dy="550" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="410">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <mxCell id="mcu" value="&lt;b&gt;ESP32-S3 SuperMini&lt;/b&gt;&lt;br/&gt;80 MHz · Wi-Fi 2,4 GHz&lt;br/&gt;&lt;br/&gt;SDA: GPIO 12 · SCL: GPIO 7&lt;br/&gt;Buzzer: GPIO 1 · Getar: GPIO 2&lt;br/&gt;Touch: GPIO 4 · Daya: 3V3/GND" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#000000;strokeWidth=2;fontSize=11;align=left;spacingLeft=14;" vertex="1" parent="1">
+      <mxGeometry x="355" y="95" width="240" height="190" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="gy87" value="&lt;b&gt;GY-87 (IMU)&lt;/b&gt;&lt;br/&gt;MPU6050 (0x68) + Mag&lt;br/&gt;SDA→12 · SCL→7" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="30" y="35" width="210" height="76" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="max" value="&lt;b&gt;MAX30102 (BPM)&lt;/b&gt;&lt;br/&gt;I2C 0x57 · SDA→12 · SCL→7" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="30" y="152" width="210" height="76" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="pwr" value="&lt;b&gt;LiPo 1S + Step-Down 3,3V&lt;/b&gt;&lt;br/&gt;Kapasitor 100–470 µF || 100 nF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="30" y="270" width="210" height="76" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="buzz" value="&lt;b&gt;Active Buzzer 3,3V&lt;/b&gt;&lt;br/&gt;GPIO 1 · Alarm Adaptif" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="710" y="35" width="210" height="76" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="vib" value="&lt;b&gt;Motor Getar&lt;/b&gt;&lt;br/&gt;GPIO 2 (Active-HIGH)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="710" y="152" width="210" height="76" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="touch" value="&lt;b&gt;Touch Sensor TTP223&lt;/b&gt;&lt;br/&gt;GPIO 4 (Tap 2x/3x · Tahan 3 dtk)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="710" y="270" width="210" height="76" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="w1" value="I2C" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;startArrow=block;endFill=1;startFill=1;fontSize=10;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" parent="1" source="gy87" target="mcu"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="295" y="73"/><mxPoint x="295" y="140"/></Array></mxGeometry></mxCell>
+    <mxCell id="w2" value="I2C" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;startArrow=block;endFill=1;startFill=1;fontSize=10;labelBackgroundColor=default;defaultLabelBackgroundColor=page;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="max" target="mcu"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="w3" value="3V3 / GND" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" parent="1" source="pwr" target="mcu"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="295" y="308"/><mxPoint x="295" y="245"/></Array></mxGeometry></mxCell>
+    <mxCell id="w4" value="GPIO 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" parent="1" source="mcu" target="buzz"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="655" y="140"/><mxPoint x="655" y="73"/></Array></mxGeometry></mxCell>
+    <mxCell id="w5" value="GPIO 2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=default;defaultLabelBackgroundColor=page;verticalAlign=bottom;labelPlacement=auto;" edge="1" parent="1" source="mcu" target="vib"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="w6" value="GPIO 4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=10;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" parent="1" source="touch" target="mcu"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="655" y="308"/><mxPoint x="655" y="245"/></Array></mxGeometry></mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>

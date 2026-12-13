@@ -1,0 +1,43 @@
+<mxfile>
+  <diagram id="HSDO5etAN434m0_6Ubn5" name="Page-1">
+    <mxGraphModel dx="1100" dy="400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="940" pageHeight="290">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+
+    <mxCell id="p1" value="&lt;b&gt;1. Akuisisi Data&lt;/b&gt;&lt;br/&gt;11 Subjek · 312 CSV (50 Hz)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="20" y="25" width="190" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="p2" value="&lt;b&gt;2. Cleaning Polars&lt;/b&gt;&lt;br/&gt;306 CSV Bersih (6 Ditolak)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="245" y="25" width="190" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="p3" value="&lt;b&gt;3. Window &amp;amp; Fitur&lt;/b&gt;&lt;br/&gt;2.826 Jendela · 38 Fitur" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="470" y="25" width="190" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="p4" value="&lt;b&gt;4. GroupKFold&lt;/b&gt;&lt;br/&gt;5-Fold · 5 Model ML" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="695" y="25" width="190" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="p5" value="&lt;b&gt;5. Tuning Iterasi 2&lt;/b&gt;&lt;br/&gt;F1 0,9297 · Recall 95,35%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="695" y="150" width="190" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="p6" value="&lt;b&gt;6. Ekspor C++&lt;/b&gt;&lt;br/&gt;sos_model.h · 21,62 KB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="470" y="150" width="190" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="p7" value="&lt;b&gt;7. Parity g++&lt;/b&gt;&lt;br/&gt;Cocok 80/80 (100%)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="245" y="150" width="190" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="p8" value="&lt;b&gt;8. Deploy ESP32-S3&lt;/b&gt;&lt;br/&gt;USB (uu) &amp;amp; OTA (uw)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#000000;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="20" y="150" width="190" height="72" as="geometry"/>
+    </mxCell>
+
+    <mxCell id="pe1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p1" target="p2"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="pe2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p2" target="p3"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="pe3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p3" target="p4"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="pe4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p4" target="p5"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="pe5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p5" target="p6"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="pe6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p6" target="p7"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="pe7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;strokeWidth=1.5;endArrow=block;endFill=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="p7" target="p8"><mxGeometry relative="1" as="geometry"/></mxCell>
+  </root>
+</mxGraphModel>
+  </diagram>
+</mxfile>
