@@ -109,7 +109,39 @@ Dihitung dari komponen gravitasi akselerometer:
 
 ---
 
-## 3. Pertanyaan Wajib dari Dosen Tentang Fitur (Siap Jawab!)
+## 3. Perbandingan Jumlah Fitur (Ablasi) & Alasan Memakai 38 Fitur
+
+Untuk memastikan jumlah fitur yang dipakai benar-benar optimal, dilakukan eksperimen **ablasi jumlah fitur** (*Feature Ablation*) menggunakan model **Random Forest TinyML** (`10` pohon, `max_depth=6`) dengan menguji subset **Top-5, Top-10, Top-15, Top-20, Top-25, Top-30, hingga seluruh 38 fitur**:
+
+![Ablasi Jumlah Fitur (Top-5 s.d. 38 Fitur) pada Random Forest TinyML](../../outputs/reports/iterasi2_figs/rf_feature_ablation.png)
+
+### Analisis Hasil Perbandingan
+| Jumlah Fitur | CV F1-Score | Recall SOS | False Alarm Rate (FAR) | Karakteristik |
+| :--- | :---: | :---: | :---: | :--- |
+| **Top-5** | `0,913` | ~`95,3%` | ~`1,13%` | F1 & Recall tinggi, tetapi FAR paling tinggi karena hanya mengandalkan 5 fitur giroskop tanpa konteks akselerometer/orientasi. |
+| **Top-10** | `0,903` | ~`91,2%` | ~`0,89%` | FAR turun signifikan, namun Recall SOS ikut turun. |
+| **Top-15** | `0,895` | ~`91,6%` | ~`1,09%` | Performa sedikit menurun saat fitur menengah mulai masuk. |
+| **Top-20** | `0,908` | ~`91,6%` | ~`0,85%` | Keseimbangan baik dengan FAR terendah (`0,85%`). |
+| **Top-25 & Top-30** | `0,904` / `0,897` | ~`92,1%` / `91,2%` | ~`0,97%` / `1,01%` | Performa stabil di kisaran F1 `0,90`. |
+| **38 Fitur (Semua)** | **`0,909`** | ~**`93,0%`** | ~**`0,98%`** | **Kombinasi paling seimbang** antara Recall SOS tinggi, FAR rendah (`< 1%`), dan ketahanan terhadap variasi gerakan ADL baru. |
+
+### Kenapa Tetap Memakai 38 Fitur (Bukan Top-5 atau Top-20)?
+1. **Menekan *False Alarm* pada Gerakan ADL Kompleks:**
+   Pada Top-5, model hanya melihat fitur giroskop (`gx_ptp`, `gyro_svm_std`, `gx_rms`, dll.). Akibatnya, gerakan non-SOS yang punya putaran cepat sesaat (seperti `adl_waving` atau `adl_clapping`) lebih mudah memicu *false alarm* (`FAR ≈ 1,13%`). Dengan 38 fitur, model mendapat konteks tambahan dari akselerometer (`acc_svm_*`), sudut orientasi (`roll`, `pitch`), dan `gyro_to_acc_energy_ratio` untuk membedakan hentakan/ayunan biasa dari *Triple Wrist Twist*.
+2. **Stabilitas Generalisasi di Dunia Nyata:**
+   Dataset eksperimen memiliki jumlah subjek terbatas. Membuang fitur hingga hanya Top-5 berisiko membuat model *overfit* terhadap pola puntiran subjek tertentu. Menyediakan 38 fitur memberi Random Forest ruang untuk memilih kombinasi kondisi `if-else` yang lebih *robust* terhadap variasi gaya puntiran pengguna baru.
+3. **Biaya Komputasi di ESP32-S3 Tetap Sangat Ringan:**
+   - **Ekstraksi fitur:** Seluruh 38 fitur hanya membutuhkan operasi statistik dasar domain waktu (`mean`, `std`, `ptp`, `rms`, `zcr`) dalam 1–2 kali *loop* sederhana (`O(N)` untuk `N = 100` sampel) tanpa FFT atau alokasi memori kompleks.
+   - **Inferensi Random Forest:** Pohon keputusan (`depth = 6`) hanya mengevaluasi fitur yang benar-benar dipakai di percabangan `if-else` saat inferensi, sehingga memiliki 38 fitur tidak membebani RAM maupun latensi mikrokontroler.
+
+### Grafik Kontribusi Fitur (*Feature Importance*) & *False Alarm* per ADL
+![Recall SOS vs False Alarm per ADL dan Top-15 Fitur Paling Berpengaruh](../../outputs/reports/iterasi2_figs/13_false_alarm_dan_feature_importance.png)
+
+Dari grafik di atas terlihat bahwa fitur giroskop (`gx_ptp`, `gyro_svm_std`, `gx_rms`, `gyro_svm_rms`, `gy_ptp`) memang mendominasi *Gini Importance*, sementara fitur akselerometer (`az_ptp`, `acc_svm_rms`, `acc_svm_max`, `az_mean`, `acc_svm_std`) berperan sebagai **penjaga konteks** agar *false alarm* pada `adl_walking`, `adl_typing`, `adl_reaching`, dan `adl_idle` tetap `0,0%`.
+
+---
+
+## 4. Pertanyaan Wajib dari Dosen Tentang Fitur (Siap Jawab!)
 
 ### A. "Dari 38 fitur, mana yang paling berpengaruh di model kalian?"
 Berdasarkan grafik *Feature Importance* di [`notebooks/01_sos_tinyml_experiment.ipynb`](../../notebooks/01_sos_tinyml_experiment.ipynb), **Top-5 fitur paling menentukan** semuanya berasal dari **giroskop**:

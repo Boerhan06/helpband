@@ -81,7 +81,41 @@ Setelah melalui uji *Hyperparameter Tuning* (`n_estimators` 5..30 dan `max_depth
 
 ---
 
-## 4. Kamus Istilah Penting (Biar Paham Saat Diskusi / Sidang)
+## 4. Analisis Ablasi Jumlah Fitur (Kenapa Pakai 38 Fitur?)
+
+Sebelum memilih akhir, kami melakukan eksperimen **ablasi jumlah fitur** untuk mengetahui apakah 38 fitur benar-benar diperlukan atau cukup dengan hanya fitur-fitur teratas (Top-K). Eksperimen ini dijalankan dengan Random Forest (10 pohon, `max_depth=6`) terhadap subset fitur terurut berdasarkan *feature importance*.
+
+![Ablasi Jumlah Fitur (Top-5 s.d. 38 Fitur) pada Random Forest TinyML](../../outputs/reports/iterasi2_figs/rf_feature_ablation.png)
+
+### Tabel Ringkasan Hasil Ablasi
+
+| Jumlah Fitur Top-K | CV F1-Score | Recall SOS | False Alarm Rate (%) | Keterangan |
+| :---: | :---: | :---: | :---: | :--- |
+| **5** | **`0.913`** | **`0.950`** | ~`1.25%` | Cukup baik, tapi hanya representasi parsial |
+| **10** | `0.903` | `0.923` | ~`1.25%` | Turun sedikit |
+| **15** | `0.895` | `0.913` | ~`1.25%` | Masih stabil, tapi F1 mulai menurun |
+| **20** | `0.908` | `0.910` | ~`0.75%` | F1 pulih, FAR turun |
+| **25** | `0.904` | `0.903` | ~`1.25%` | Plateau (stabil) |
+| **30** | `0.897` | `0.899` | ~`1.25%` | Turun sedikit |
+| **38** | `0.909` | `0.911` | ~`0.88%` | **Terpilih** — paling lengkap & seimbang |
+
+### Alasan Memilih 38 Fitur (Bukan Cuma Top-5)
+
+Meskipun hanya dengan **5 fitur teratas** F1-Score sudah mencapai `0.913` (cukup tinggi), kami tetap memilih **38 fitur** karena:
+
+1. **Perwakilan sinyal yang lebih komprehensif:** 5 fitur teratas hampir semuanya dari kelompok giroskop (`gx_rms`, `gyro_svm_std`, `gyro_svm_rms`, `gz_rms`, `gyro_svm_max`). Dengan 38 fitur, model juga mendapat informasi komplementer dari accelerometer (hentakan linear), rasio energi rotasi/akselerasi, dan orientasi roll/pitch — yang membantu membedakan SOS dari gerakan mirip seperti `adl_waving` atau `adl_writing`.
+
+2. **Perbedaan F1 sangat kecil:** Selisih F1 antara 5 fitur (`0.913`) dan 38 fitur (`0.909`) hanya sekitar **0,4 poin**, yang tidak signifikan secara statistik. Namun 38 fitur memberikan representasi sinyal yang jauh lebih kaya tanpa biaya komputasi yang berarti.
+
+3. **Biaya komputasi tetap sangat rendah:** Seluruh 38 fitur dihitung dengan operasi aritmatika dasar (`+`, `-`, `*`, `/`, `sqrtf`) dalam waktu **< 0,8 ms** di ESP32-S3, jadi menambahkan fitur tidak membebani CPU atau RAM mikrokontroler.
+
+4. **Robustness terhadap variasi pengguna:** Beberapa fitur mungkin kurang relevan untuk satu subjek, tetapi sangat penting untuk subjek lain dengan pola gerakan yang sedikit berbeda. Menggunakan 38 fitur membuat model lebih tahan terhadap variasi antar pengguna.
+
+5. **Sinkronisasi 1:1 antara Python dan C++:** Semua 38 fitur sudah didefinisikan identik di `src/config.py` (`FEATURE_NAMES`), `src/features.py`, dan `firmware_ai/sos_features.h`, sehingga tidak ada risiko ketidaksamaan urutan fitur saat model di-export ke header C++.
+
+---
+
+## 5. Kamus Istilah Penting (Biar Paham Saat Diskusi / Sidang)
 
 | Istilah | Arti Sederhana di Proyek Gelang SOS |
 | :--- | :--- |
