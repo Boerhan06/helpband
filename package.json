@@ -27,6 +27,7 @@
     "web:build": "npm --prefix iotxml run build",
     "web:preview": "npm --prefix iotxml run preview",
     "web:install": "npm --prefix iotxml install",
+    "game:booth": ".venv\\Scripts\\python.exe src/booth_game/server.py",
     "uw": "node scripts/ota_upload.mjs",
     "uu": "node scripts/usb_upload.mjs",
     "git:push": "node scripts/run.mjs git:push"

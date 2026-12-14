@@ -1,14 +1,14 @@
-# Dokumentasi Proyek HelpBand (Kelompok 2)
+# Dokumentasi HelpBand (Kelompok 2)
 
-Seluruh laporan, panduan teknis, hasil eksperimen TinyML, desain arsitektur, dan referensi literatur proyek **Smart SOS Gesture Wristband (HelpBand)** tersusun rapi di dalam folder ini.
+Pusat dokumen laporan UAS, diagram arsitektur, panduan teknis, catatan eksperimen TinyML, dan daftar literatur proyek **HelpBand (*Smart SOS Gesture Wristband*)**.
 
-## Struktur Folder `docs/`
+## Peta Folder `docs/`
 
 | Lokasi | Isi |
-|---|---|
-| [Laporan_HelpBand_Kelompok2_FINAL.docx](Laporan_HelpBand_Kelompok2_FINAL.docx) | Laporan UAS versi final (`bahasa-skills` resmi + 4 diagram draw.io + 16 gambar) |
-| [diagrams/](diagrams/) | 4 file sumber `.drawio` (editable) & hasil render PNG 3× Retina (Arsitektur, Pinout, Pipeline TinyML, Flowchart Smart Alarm) |
-| [panduan/](panduan/) | Panduan instalasi, rekaman data, cleaning Polars, fitur, penjelasan model, upload TinyML, & QnA dosen |
-| [eksperimen/](eksperimen/) | Laporan hasil eksperimen & perbandingan [iterasi-1.md](eksperimen/iterasi-1.md), [iterasi-2.md](eksperimen/iterasi-2.md), dan [iterasi-3.md](eksperimen/iterasi-3.md) |
-| [ai/](ai/) | Dokumen desain awal arsitektur TinyML, kandidat gestur, & kontrak integrasi tim |
-| [referensi/](referensi/) | Kumpulan seluruh literatur & paper referensi ([MASTER_LITERATUR_PROJECT_IOT_GELANG_SOS.md](referensi/MASTER_LITERATUR_PROJECT_IOT_GELANG_SOS.md), `semua_pdf/`, `klaster/`, dan `metadata_semua_klaster_iot.json`) |
+| :--- | :--- |
+| [Laporan_HelpBand_Kelompok2_FINAL_BERSIH_V8.docx](Laporan_HelpBand_Kelompok2_FINAL_BERSIH_V8.docx) | Laporan UAS versi final (lengkap dengan EDA, *Before–After* preprocessing, *Unscaled vs Scaled*, refleksi 14 anggota, dan daftar pustaka IEEE) |
+| [diagrams/](diagrams/) | 4 file `.drawio` yang bisa diedit beserta ekspor PNG resolusi tinggi (Arsitektur, Pinout, Pipeline TinyML, Flowchart Smart Alarm) |
+| [panduan/](panduan/) | Panduan instalasi, SOS Data Studio, cleaning Polars, rincian 38 fitur (`featur.md`), pelengkap ML Pipeline, upload ESP32-S3, dan bank Q&A dosen |
+| [eksperimen/](eksperimen/) | Catatan perbandingan model dan tuning di [iterasi-1.md](eksperimen/iterasi-1.md), [iterasi-2.md](eksperimen/iterasi-2.md), dan [iterasi-3.md](eksperimen/iterasi-3.md) |
+| [ai/](ai/) | Dokumen desain arsitektur TinyML, pemilihan gestur *Triple Wrist Twist*, dan kontrak integrasi antardivisi |
+| [referensi/](referensi/) | Kumpulan paper rujukan ([MASTER_LITERATUR_PROJECT_IOT_GELANG_SOS.md](referensi/MASTER_LITERATUR_PROJECT_IOT_GELANG_SOS.md), `semua_pdf/`, dan `klaster/`) |

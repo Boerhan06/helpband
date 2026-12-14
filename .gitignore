@@ -9,15 +9,16 @@ __pycache__/
 .mypy_cache/
 .ipynb_checkpoints/
 
-# Node & Logs
+# Node & Build Outputs
 node_modules/
+dist/
 *.log
 npm-debug.log*
 
-# Firebase CLI cache & logs
+# Firebase CLI
 .firebase/
 
-# Dataset mentah, hasil cleaning, arsip, & file sementara
+# Dataset & Temporary Data
 data/raw/*.csv
 data/raw/*.tmp
 data/cleaned/
@@ -27,12 +28,20 @@ data/wifi_rekaman/
 *.parquet
 *.tmp
 
+# Booth Game Secrets & Local Scores
+src/booth_game/cert.pem
+src/booth_game/key.pem
+src/booth_game/leaderboard.json
+
+# Large Video Assets & Exports
+outputs/video_assets/*.mp4
+
 # Environment & Secrets
 .env
 .env.local
 .env.*.local
 
-# Compiled binaries & Arduino build artifacts
+# Compiled Binaries & Arduino Build
 *.exe
 *.out
 *.bin
@@ -40,9 +49,10 @@ data/wifi_rekaman/
 *.map
 build/
 
-# OS & Editor temporary files
+# OS, Editor & Office Lock Files
 .DS_Store
 Thumbs.db
 desktop.ini
+~$*
 *.swp
 *.swo
