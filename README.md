@@ -11,7 +11,8 @@
   <img src="https://img.shields.io/badge/IMU-GY--87%2050Hz-2563EB?style=flat-square" alt="GY-87 50Hz" />
   <img src="https://img.shields.io/badge/TinyML-Random%20Forest%2021.62KB-16A34A?style=flat-square&logo=scikitlearn&logoColor=white" alt="TinyML" />
   <img src="https://img.shields.io/badge/Cloud-Firebase%20RTDB-FFCA28?style=flat-square&logo=firebase&logoColor=black" alt="Firebase RTDB" />
-  <img src="https://img.shields.io/badge/Web-React%20%2B%20Vite-0EA5E9?style=flat-square&logo=react&logoColor=white" alt="React + Vite" />
+  <img src="https://img.shields.io/badge/Web-React%2019%20%2B%20Vite%208-0EA5E9?style=flat-square&logo=react&logoColor=white" alt="React 19 + Vite 8" />
+  <img src="https://img.shields.io/badge/PWA-Enabled-5A0FC8?style=flat-square&logo=pwa&logoColor=white" alt="PWA" />
 </p>
 
 [Quick Start](#quick-start) ·
@@ -62,6 +63,30 @@ flowchart LR
     H --> I["Firebase RTDB\nsmart-sos-wistband"]
     I --> J["Dashboard Caregiver\n(dashboard)"]
 ```
+
+---
+
+## Fitur Utama
+
+- **Deteksi Gestur SOS On-Device (TinyML):** Mengenali gerakan *Triple Wrist Twist* secara lokal di ESP32-S3 tanpa koneksi internet dengan latensi `1,73 ms`.
+- **Pre-Alarm & Pembatalan Sentuh:** Jeda 5 detik disertai buzzer dan getaran sebelum sinyal dikirim; dapat dibatalkan dengan sentuhan 2x pada sensor TTP223.
+- **Verifikasi Biometrik & Inertial Gating:** Membaca detak jantung (MAX30102) dan pola gerakan untuk mengurangi alarm palsu saat aktivitas normal.
+- **Dashboard Caregiver Real-Time (PWA):** Aplikasi web (`dashboard/`) berbasis React 19 & Firebase RTDB untuk memantau status gelang, riwayat insiden SOS, grafik telemetri, dan notifikasi instan.
+- **Web Studio Perekam Data 50 Hz:** Antarmuka lokal (`src/web_studio/`) untuk merekam data sensor IMU via USB Serial maupun Wi-Fi secara real-time.
+- **OTA & USB Firmware Uploader:** Dukungan pembaruan firmware ESP32-S3 melalui USB (`npm run uu`) maupun Wi-Fi OTA (`npm run uw`).
+- **HelpBand Signal Match:** Game interaktif (`src/booth_game/`) untuk demonstrasi dan kalibrasi pengenalan gestur.
+
+---
+
+## Tech Stack
+
+| Lapisan | Teknologi |
+| :--- | :--- |
+| **Hardware & Firmware** | ESP32-S3 SuperMini, IMU GY-87 (MPU6050 + Magnetometer), MAX30102 (BPM), TTP223 (Touch), C++ (`sos_model.h` & `sos_features.h`) |
+| **AI & Data Pipeline** | Python 3.10+, `uv`, `scikit-learn` (Random Forest), `numpy`, `pandas`, `polars`, `scipy`, `matplotlib`, `joblib`, `pyserial`, Jupyter Notebook |
+| **Dashboard Web (`dashboard/`)** | React 19, Vite 8, Tailwind CSS v4, Radix UI, Lucide React, Recharts, TanStack React Table, `cmdk`, `sonner`, `vite-plugin-pwa` |
+| **Cloud & Backend** | Firebase Realtime Database (RTDB), Firebase SDK v13, `database.rules.json` |
+| **Tooling & Automation** | Node.js 20+, `npm` scripts (`scripts/run.mjs`), `oxlint`, `g++` (verifikasi parity C++ vs Python) |
 
 ---
 
