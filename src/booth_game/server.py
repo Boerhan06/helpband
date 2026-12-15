@@ -19,6 +19,7 @@ import math
 import queue
 import socket
 import ssl
+import sys
 import threading
 import time
 import webbrowser
@@ -35,9 +36,10 @@ except ImportError:
     serial = None
     serial_list_ports = None
 
-GAME_DIR = Path(__file__).resolve().parent
+GAME_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+DATA_DIR = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
 WAVEFORMS_PATH = GAME_DIR / "reference_waveforms.json"
-LEADERBOARD_PATH = GAME_DIR / "leaderboard.json"
+LEADERBOARD_PATH = DATA_DIR / "leaderboard.json"
 
 
 def get_local_ip() -> str:
@@ -337,6 +339,8 @@ class GameHandler(BaseHTTPRequestHandler):
             return self._send_file(GAME_DIR / p.lstrip("/"), "image/png")
         if p == "/bgm.mp3":
             return self._send_file(GAME_DIR / "bgm.mp3", "audio/mpeg")
+        if p == "/belajar_lagi.mp3":
+            return self._send_file(GAME_DIR / "belajar_lagi.mp3", "audio/mpeg")
         if p == "/api/waveforms":
             return self._send_file(WAVEFORMS_PATH, "application/json; charset=utf-8")
         if p == "/api/ports":
@@ -435,6 +439,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="HelpBand Signal Match — Booth Game Server")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--https-port", type=int, default=8443)
+    parser.add_argument("--browser", action="store_true", help="Buka di browser alih-alih jendela desktop")
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
     HTTPS_PORT = args.https_port
@@ -444,8 +449,11 @@ def main() -> None:
 
     # Start HTTPS server for real phone Gyroscope & Accelerometer (Secure Context required by mobile browsers)
     https_srv = None
-    cert_file = GAME_DIR / "cert.pem"
-    key_file = GAME_DIR / "key.pem"
+    cert_file = DATA_DIR / "cert.pem"
+    key_file = DATA_DIR / "key.pem"
+    if not (cert_file.exists() and key_file.exists()):
+        cert_file = GAME_DIR / "cert.pem"
+        key_file = GAME_DIR / "key.pem"
     if cert_file.exists() and key_file.exists():
         try:
             ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
@@ -466,10 +474,28 @@ def main() -> None:
     else:
         print(f"  Controller HP        : http://{ip}:{args.port}/phone")
     print(f"============================================================")
-    if not args.no_browser:
-        threading.Timer(0.8, lambda: webbrowser.open(f"http://localhost:{args.port}/")).start()
+    webview_mod = None
+    if not args.no_browser and not args.browser:
+        try:
+            import webview as webview_mod  # type: ignore[no-redef]
+        except Exception:
+            webview_mod = None
+
     try:
-        srv.serve_forever()
+        if webview_mod is not None:
+            threading.Thread(target=srv.serve_forever, daemon=True).start()
+            webview_mod.create_window(
+                "HelpBand Signal Match",
+                f"http://127.0.0.1:{args.port}/",
+                width=1366,
+                height=820,
+                min_size=(1024, 680),
+            )
+            webview_mod.start()
+        else:
+            if not args.no_browser:
+                threading.Timer(0.8, lambda: webbrowser.open(f"http://localhost:{args.port}/")).start()
+            srv.serve_forever()
     except KeyboardInterrupt:
         print("\nServer dihentikan.")
     finally:

@@ -28,6 +28,7 @@
     "web:preview": "npm --prefix iotxml run preview",
     "web:install": "npm --prefix iotxml install",
     "game:booth": ".venv\\Scripts\\python.exe src/booth_game/server.py",
+    "game:build": "npm --prefix ../helpband-signal-match run build",
     "uw": "node scripts/ota_upload.mjs",
     "uu": "node scripts/usb_upload.mjs",
     "git:push": "node scripts/run.mjs git:push"
