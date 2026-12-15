@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4f5e38" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Smart SOS" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Pasang tema dan font sebelum halaman digambar supaya tidak berkedip.
+      try {
+        // Tema: palet (bawaan) | light | dark
+        var theme = localStorage.getItem('sos-theme')
+        if (theme === 'dark') document.documentElement.classList.add('dark')
+        else if (theme !== 'light') document.documentElement.classList.add('theme-palet')
+        var font = localStorage.getItem('sos-font')
+        if (font === 'inter' || font === 'manrope' || font === 'system') document.documentElement.dataset.font = font
+      } catch {
+        document.documentElement.classList.add('theme-palet')
+      }
+    </script>
+    <title>Smart SOS Dashboard</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

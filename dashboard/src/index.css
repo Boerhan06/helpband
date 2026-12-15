@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/manrope";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Tema shadcn/ui: netral dengan aksen hijau. Mode gelap memakai kelas .dark di <html>. */
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.21 0.006 160);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: #486350;
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.967 0.003 150);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.967 0.003 150);
+  --muted-foreground: oklch(0.5 0.01 160);
+  --accent: oklch(0.96 0.008 150);
+  --accent-foreground: var(--foreground);
+  --destructive: #c81e2d;
+  --border: oklch(0.92 0.004 150);
+  --input: oklch(0.92 0.004 150);
+  --ring: #5a7863;
+  --chart-1: #5a7863;
+  --chart-2: #90ab8b;
+  --chart-out: #d92d3a;
+
+  --sidebar: oklch(0.98 0.003 150);
+  --sidebar-foreground: oklch(0.3 0.008 160);
+  --sidebar-primary: #486350;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.945 0.012 150);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: oklch(0.92 0.004 150);
+  --sidebar-ring: #5a7863;
+}
+/* Tema Palet Hijau (bawaan): krem #f6f0d8, hijau muda #c6d99e, sage #9dad85, zaitun #8a996d.
+   Tombol memakai zaitun yang lebih gelap supaya teks putih terbaca (kontras 7:1). */
+html.theme-palet {
+  --background: #f6f0d8;
+  --foreground: #2b3220;
+  --card: #fcf9ee;
+  --card-foreground: var(--foreground);
+  --popover: #fcf9ee;
+  --popover-foreground: var(--foreground);
+  --primary: #4f5e38;
+  --primary-foreground: #ffffff;
+  --secondary: #ece5c8;
+  --secondary-foreground: var(--foreground);
+  --muted: #ece5c8;
+  --muted-foreground: #5a6148;
+  --accent: #e4ebc8;
+  --accent-foreground: var(--foreground);
+  --border: #ddd4b0;
+  --input: #cfc59c;
+  --ring: #8a996d;
+  --chart-1: #5f7044;
+  --chart-2: #9dad85;
+
+  --sidebar: #c6d99e;
+  --sidebar-foreground: #252b1b;
+  --sidebar-primary: #4f5e38;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #b3c78e;
+  --sidebar-accent-foreground: #1f2517;
+  --sidebar-border: #9dad85;
+  --sidebar-ring: #8a996d;
+}
+
+/* Teks samar di sidebar hijau muda perlu lebih gelap supaya tetap terbaca (≥4,5:1, juga saat disorot). */
+html.theme-palet [data-slot='sidebar'] {
+  --muted-foreground: #454c35;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0.16 0.004 160);
+  --foreground: oklch(0.96 0.003 160);
+  --card: oklch(0.185 0.004 160);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.21 0.005 160);
+  --popover-foreground: var(--foreground);
+  --primary: #a3bf9d;
+  --primary-foreground: oklch(0.2 0.01 160);
+  --secondary: oklch(0.26 0.006 160);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.25 0.005 160);
+  --muted-foreground: oklch(0.72 0.01 160);
+  --accent: oklch(0.27 0.008 160);
+  --accent-foreground: var(--foreground);
+  --destructive: #c81e2d;
+  --border: oklch(0.29 0.006 160);
+  --input: oklch(0.33 0.006 160);
+  --ring: #90ab8b;
+  --chart-1: #8fb489;
+  --chart-2: #5a7863;
+  --chart-out: #e0454f;
+
+  --sidebar: oklch(0.135 0.004 160);
+  --sidebar-foreground: oklch(0.88 0.005 160);
+  --sidebar-primary: #a3bf9d;
+  --sidebar-primary-foreground: oklch(0.2 0.01 160);
+  --sidebar-accent: oklch(0.25 0.01 160);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: oklch(0.29 0.006 160);
+  --sidebar-ring: #90ab8b;
+
+  /* Status: teks lebih terang dan tint lebih gelap; warna -solid tidak berubah */
+  --color-ok: #a3c79c;
+  --color-ok-soft: #22301f;
+  --color-high: #f0b35a;
+  --color-high-soft: #38280f;
+  --color-crit: #ff8f95;
+  --color-crit-soft: #451a1e;
+  --color-offline: #b4bcc1;
+  --color-offline-soft: #2b3033;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+
+  /* Warna status: hijau = normal, amber = HIGH, merah = CRITICAL/SOS, abu = offline */
+  --color-ok: #486350;
+  --color-ok-soft: #ebf4dd;
+  --color-high: #9a5200;
+  --color-high-soft: #fdeed3;
+  --color-crit: #c81e2d;
+  --color-crit-soft: #fde6e7;
+  --color-crit-solid: #c81e2d; /* latar penuh, teks putih */
+  --color-high-solid: #9a5200;
+  --color-offline: #525b61;
+  --color-offline-soft: #e9ebec;
+}
+
+/* Font pilihan pengguna (Pengaturan > Tampilan); bawaan Figtree. Berkas font hanya diunduh saat dipakai. */
+html[data-font='inter'] {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+}
+html[data-font='manrope'] {
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+}
+html[data-font='system'] {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100svh;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}

@@ -1,4 +1,4 @@
-# Dokumentasi HelpBand (Kelompok 2)
+# Dokumentasi HelpBand
 
 Pusat dokumen laporan UAS, diagram arsitektur, panduan teknis, catatan eksperimen TinyML, dan daftar literatur proyek **HelpBand (*Smart SOS Gesture Wristband*)**.
 

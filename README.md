@@ -19,7 +19,7 @@
 [Performa Model](#performa-model) ·
 [Perintah CLI](#perintah-cli) ·
 [Dokumentasi](docs/README.md) ·
-[Dashboard Web](iotxml/README.md)
+[Dashboard Web](dashboard/README.md)
 
 </div>
 
@@ -60,7 +60,7 @@ flowchart LR
     E -- Ya --> G["Pre-Alarm 5 dtk\nBuzzer & Getar\n(Tap 2x TTP223 = Batal)"]
     G --> H["MAX30102 BPM\nInertial Gating"]
     H --> I["Firebase RTDB\nsmart-sos-wistband"]
-    I --> J["Dashboard Caregiver\n(iotxml)"]
+    I --> J["Dashboard Caregiver\n(dashboard)"]
 ```
 
 ---
@@ -77,7 +77,7 @@ npm run setup
 npm run ai:all
 
 # 3. Jalankan dashboard caregiver (http://localhost:5173)
-npm --prefix iotxml install
+npm run web:install
 npm run web
 ```
 
@@ -110,7 +110,7 @@ npm run game:booth
 | `npm run firebase:test` | Kirim simulasi event SOS (`CRITICAL`) ke Firebase RTDB |
 | `npm run firebase:read` | Baca status gelang & 3 event SOS terakhir dari Firebase |
 | `npm run firebase:stream` | Simulasi streaming status tiap 2 detik ke Firebase |
-| `npm run web` | Jalankan dashboard web caregiver (`iotxml`) |
+| `npm run web` | Jalankan dashboard web caregiver (`dashboard`) |
 | `npm run game:booth` | Jalankan game pameran *Signal Match* (`http://localhost:8765`) |
 
 ---
@@ -160,9 +160,9 @@ iot-last/
 │   ├── verify_cpp_parity.py       # Verifikasi parity Python vs C++ (g++)
 │   ├── wifi_studio.py             # Web Studio perekam data 50 Hz
 │   └── booth_game/                # Game pameran HelpBand Signal Match
-├── iotxml/                        # Dashboard caregiver (React + Vite + Tailwind + Firebase)
+├── dashboard/                     # Dashboard caregiver (React + Vite + Tailwind + Firebase)
 ├── notebooks/                     # Notebook eksperimen lengkap (01_sos_tinyml_experiment.ipynb)
-├── docs/                          # Laporan UAS (V8), diagram arsitektur, panduan, & literatur
+├── docs/                          # Dokumentasi teknis, diagram arsitektur, panduan, & literatur
 ├── outputs/                       # Model terlatih (.joblib) & grafik evaluasi (.png)
 ├── scripts/                       # Runner npm, OTA/USB uploader, & skrip publish game
 └── database.rules.json            # Aturan validasi skema Firebase RTDB
@@ -170,7 +170,7 @@ iot-last/
 
 ---
 
-## Tim (Kelompok 2 — UAS IoT × ML)
+## Tim Pengembang
 
 - **Project Manager:** Yasir
 - **AI & TinyML:** Burhan *(Koord.)*, Rasya, Harun
